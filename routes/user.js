@@ -105,6 +105,7 @@ router.post("/", upload.single("image"), async (req, res) => {
       name: req.body.name,
       price: req.body.price,
       description: req.body.description,
+      category: req.body.category,
       avatar: result.secure_url,
       cloudinary_id: result.public_id,
     });
@@ -160,6 +161,7 @@ router.put("/:id", upload.single("image"), async (req, res) => {
       name: req.body.name || user.name,
       price: req.body.price || user.price,
       description: req.body.description || user.description,
+      category: req.body.category || user.category,
       avatar: user.avatar,
       cloudinary_id: user.cloudinary_id,
     };
